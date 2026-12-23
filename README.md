@@ -1,108 +1,112 @@
-# TabMix — música + voz
+<p align="left">
+  <a href="README.md"><img src="assets/english-badge.png" alt="English"></a>
+  <a href="README.pt-BR.md"><img src="assets/portuguese-badge.png" alt="Português"></a>
+</p>
 
-Versão 1.0.0 estável.
+# TabMix — music + voice
 
-Uma extensão Manifest V3 captura **somente a guia em que você clicar**, mistura seu microfone e reproduz o resultado em um dispositivo de áudio virtual. Sem servidor, dependências npm ou aplicativo adicional do TabMix. Deixei 3 temas, um claro, um escuro e o automático (com preferência salva). Para atualizar sem perder as configurações, veja em [ATUALIZAR.md](ATUALIZAR.md).
+Stable version 1.0.0.
 
-## O que vem nesta versão
+TabMix is a Manifest V3 extension that captures **only the tab you choose**, mixes it with your microphone and plays the result through a virtual audio device. It requires no server, npm dependencies or additional TabMix application. It includes light, dark and automatic themes, with the preference saved locally. To update without losing settings, see [the update guide](ATUALIZAR.md).
 
-- Captura da guia escolhida pelo ícone da extensão; funciona com a guia em segundo plano.
-- Seleção de microfone, saída da mistura e fone para retorno.
-- Volumes independentes de microfone, música enviada, retorno e saída geral.
-- Mute de voz e música enviados à chamada. O mute da música não silencia seu retorno pessoal.
-- Ducking opcional: reduz a música em cerca de 12 dB durante a fala.
-- Medidores de pico, compressor de saída para reduzir picos e ajustes salvos localmente.
-- Captura continua ao fechar o painel; botão Parar encerra todas as trilhas e saídas.
-- Ao fechar a guia capturada ou perder uma trilha, a sessão é encerrada.
+## What's included
 
-## 1. Instalar a ponte para o Discord
+- Captures the tab selected through the extension icon, including when it is in the background.
+- Selectable microphone, mixed output and monitoring headphones.
+- Independent microphone, sent music, monitoring and master output volumes.
+- Mutes voice or music sent to the call. Muting music does not mute your personal monitoring.
+- Optional ducking: lowers music by approximately 12 dB while you speak.
+- Peak meters, an output compressor and locally saved settings.
+- Capture continues after closing the panel; the Stop button ends all tracks and outputs.
+- Closing the captured tab or losing a track ends the session.
 
-O TabMix mistura o áudio, mas não instala nem cria um driver de microfone no Windows. Então, para o Discord desktop receber a mistura, instale um cabo virtual compatível, como o [VB-CABLE, do fabricante](https://vb-audio.com/Cable/). Baixe do fabricante, extraia o ZIP, execute o instalador adequado ao seu Windows como administrador e reinicie conforme as instruções do fabricante.
+## 1. Install the Discord audio bridge
 
-(O driver não está incluído neste projeto. Se você já usa outro dispositivo virtual, pode selecioná-lo no lugar do VB-CABLE.)
+TabMix mixes the audio, but it does not install or create a microphone driver in Windows. For Discord Desktop to receive the mix, install a compatible virtual cable such as [VB-CABLE from the manufacturer](https://vb-audio.com/Cable/). Download it from the manufacturer, extract the ZIP, run the installer appropriate for your Windows version as administrator and restart as instructed.
 
-| Onde | Dispositivo |
+The driver is not included in this project. If you already use another virtual device, select it instead of VB-CABLE.
+
+| Where | Device |
 | --- | --- |
-| TabMix → Microfone | Seu microfone físico |
-| TabMix → Enviar mistura para | CABLE Input (VB-Audio Virtual Cable) |
-| TabMix → Ouvir música em | Seu fone físico |
-| Discord → Dispositivo de entrada | CABLE Output (VB-Audio Virtual Cable) |
-| Discord → Dispositivo de saída | Seu fone físico |
+| TabMix → Microphone | Your physical microphone |
+| TabMix → Send mix to | CABLE Input (VB-Audio Virtual Cable) |
+| TabMix → Listen to music on | Your physical headphones |
+| Discord → Input device | CABLE Output (VB-Audio Virtual Cable) |
+| Discord → Output device | Your physical headphones |
 
-Os nomes Input/Output são do cabo: o mixer envia à entrada dele e o Discord recebe pela saída dele. **Não escolha CABLE Output como microfone do próprio TabMix**, pois isso cria realimentação. Não direcione a saída do Discord para o cabo nem torne o cabo a saída padrão do Windows: as vozes da call poderiam voltar para a chamada.
+The Input/Output names belong to the cable: the mixer sends audio to its input and Discord receives it from its output. **Do not choose CABLE Output as TabMix's own microphone**, because that creates feedback. Do not route Discord's output back to the cable or make the cable the default Windows output, or call audio could return to the call.
 
-## 2. Carregar a extensão no Edge
+## 2. Load the extension in Edge
 
-1. Extraia este projeto para uma pasta fixa.
-2. Abra `edge://extensions`.
-3. Ative **Modo do desenvolvedor**.
-4. Clique em **Carregar sem compactação** e selecione a pasta **extension**, onde está o `manifest.json`.
-5. Fixe o TabMix na barra de extensões.
-6. Abra o painel e clique em **Autorizar microfone e configurar**.
-7. Na página aberta, clique em **Autorizar microfone** e permita o acesso solicitado pelo Edge.
-8. Escolha seu microfone, **CABLE Input** para a mistura e seu fone para o retorno. As escolhas são salvas automaticamente.
+1. Extract this project to a permanent folder.
+2. Open `edge://extensions`.
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the **extension** folder containing `manifest.json`.
+5. Pin TabMix to the extensions bar.
+6. Open the panel and click **Authorize microphone and configure**.
+7. On the opened page, click **Authorize microphone** and allow Edge to access it.
+8. Choose your microphone, **CABLE Input** for the mix and your headphones for monitoring. Choices are saved automatically.
 
-É necessário um Edge atual com `tabCapture`, `offscreen` e seleção de dispositivo de saída. O projeto usa o modelo de captura de stream pelo service worker disponível no Chromium 116+. A compatibilidade real deve ser confirmada no Edge instalado.
+You need a current Edge version with `tabCapture`, `offscreen` and output-device selection. The project uses the stream-capture model available in Chromium 116+. Actual compatibility must be confirmed in the installed Edge version.
 
-## 3. Colocar a música na call
+## 3. Put music in the call
 
-1. Abra o YouTube Music, escolha a playlist e dê play.
-2. **Nessa mesma guia**, clique no ícone do TabMix e depois em **Capturar esta guia + voz**.
-3. Confira o indicador **NO AR**, o nome da guia e os medidores.
-4. No Discord, escolha **CABLE Output** como entrada.
-5. Faça um teste com outra pessoa e comece com a música baixa. Os valores iniciais são voz 70%, música 15%, retorno 50% e saída 80%.
-6. Feche o painel normalmente. A captura continua até você clicar em **Parar**, fechar a guia ou encerrar o navegador.
+1. Open YouTube Music, choose a playlist and press play.
+2. **In that same tab**, click the TabMix icon and then **Capture this tab + voice**.
+3. Check the **LIVE** indicator, tab name and meters.
+4. In Discord, choose **CABLE Output** as the input.
+5. Test with another person and start with the music low. Initial values are voice 70%, music 15%, monitoring 50% and output 80%.
+6. Close the panel normally. Capture continues until you click **Stop**, close the tab or close the browser.
 
-Para trocar de guia ou dispositivo, pare e inicie novamente. Ao recarregar a extensão em `edge://extensions`, a captura é encerrada e precisa ser iniciada de novo. Reabrir o navegador não inicia gravação automaticamente.
+To change tabs or devices, stop and start again. Reloading the extension at `edge://extensions` ends the capture and it must be started again. Reopening the browser does not start recording automatically.
 
-O Edge interrompe a reprodução normal de uma guia capturada. Por isso o TabMix oferece retorno próprio da música. Deixe o retorno ativado para continuar ouvindo; sem retorno, somente a mistura vai à saída escolhida. O volume do retorno é independente do volume da música enviada ao Discord.
+Edge stops normal playback from a captured tab, so TabMix provides its own music monitoring. Keep monitoring enabled to continue listening; without it, only the mix is sent to the selected output. Monitoring volume is independent from the music volume sent to Discord.
 
-## Ajustes e diagnóstico
+## Settings and troubleshooting
 
-- **O Discord corta a música:** desative a supressão de ruído/Krisp, altere o perfil de entrada para "Estúdio" para não ter processamento nenhum (mais limpo), desative o controle automático de ganho e cancelamento de eco do Discord para essa entrada. Ajuste a sensibilidade manual se os trechos baixos forem cortados. Use fones. As opções e resultados dependem da versão do Discord e do seu equipamento.
-- **Sem som no fone:** confirme Retorno ativado e escolha o fone físico explicitamente. Pare antes de mudar o destino.
-- **Microfone não aparece:** use a página de configuração para autorizar, confira a permissão de microfone no Windows/Edge e clique em Atualizar dispositivos.
-- **CABLE Input não aparece:** confirme a instalação do driver e reinicie o navegador/Windows conforme o fabricante orienta. O projeto não instala o driver.
-- **Voz repetida/eco:** confira a tabela de roteamento. Não use a função Ouvir este dispositivo do Windows no cabo e não capture uma guia contendo a própria call.
-- **Som distorcido:** reduza os canais e a saída geral. O compressor reduz picos, mas não é um limitador brickwall nem garantia contra qualquer saturação.
-- **O mute do Discord silencia tudo:** esperado, porque música e voz chegam a ele como uma única entrada. Para silenciar apenas a voz, use o mute do microfone no TabMix.
-- **Dispositivo USB/Bluetooth desconectou:** pare, atualize os dispositivos, selecione novamente e inicie. Mudanças de perfil Bluetooth podem reduzir a qualidade ou invalidar a seleção anterior.
-- **Música sumiu após fechar a guia:** esperado; a captura pertence àquela guia. Abra outra e inicie nela.
+- **Discord cuts out the music:** disable noise suppression/Krisp, set the input profile to “Studio”, disable automatic gain control and echo cancellation for this input, and adjust manual sensitivity. Use headphones.
+- **No headphone audio:** confirm Monitoring is enabled and explicitly select the physical headphones. Stop before changing the destination.
+- **Microphone is missing:** use the setup page to authorize it, check Windows/Edge microphone permissions and click Refresh devices.
+- **CABLE Input is missing:** confirm the driver installation and restart Edge/Windows as instructed by the manufacturer.
+- **Repeated voice or echo:** check the routing table. Do not use Windows Listen to this device on the cable and do not capture a tab containing the call itself.
+- **Distorted sound:** lower the channels and master output. The compressor reduces peaks but is not a brickwall limiter.
+- **Discord mute silences everything:** expected, because music and voice arrive as one input. To mute only your voice, use TabMix's microphone mute.
+- **USB/Bluetooth device disconnected:** stop, refresh devices, select it again and start. Bluetooth profile changes can reduce quality or invalidate the previous selection.
+- **Music disappeared after closing the tab:** expected; capture belongs to that tab. Open another tab and start again.
 
-## Privacidade e limites
+## Privacy and limitations
 
-Não há analytics, serviço remoto, scripts externos ou upload do áudio pelo TabMix. A extensão envia áudio apenas aos dispositivos escolhidos; o Discord transmite o que receber quando você entrar em uma chamada. As permissões são `tabCapture`, `offscreen`, `storage` e `activeTab`. O microfone só fica ativo na mistura depois de clicar em Iniciar, ou brevemente ao autorizar na configuração. Dispositivos e volumes ficam no armazenamento local da extensão.
+TabMix has no analytics, remote service, external scripts or audio upload. The extension sends audio only to the devices you choose; Discord transmits what it receives when you join a call. Permissions are `tabCapture`, `offscreen`, `storage` and `activeTab`. The microphone becomes active in the mix only after you click Start, or briefly while authorizing it in setup. Devices and volumes are stored locally in the extension.
 
-O projeto não cria um microfone virtual próprio, não inclui driver, não oferece isolamento entre participantes e não muda as configurações do Discord automaticamente. Conteúdo protegido pode não permitir captura. A qualidade final também depende do processamento do Discord, da rede e do microfone. O ducking usa um limiar fixo de energia: ruído ou um microfone baixo podem exigir uma calibração futura.
+The project does not create its own virtual microphone, include a driver, isolate participants or change Discord settings automatically. Protected content may not allow capture. Final quality also depends on Discord processing, the network and the microphone. Ducking uses a fixed energy threshold, so noise or a quiet microphone may require future calibration.
 
-## Desenvolvimento e validação
+## Development and validation
 
-Sem etapa de build. Edite os arquivos e clique em Recarregar na página de extensões.
+There is no build step. Edit the files and click Reload on the extensions page.
 
 ```powershell
 node --test tests/engine.test.cjs
 ```
 
-Os testes executam o motor com dispositivos/Web Audio simulados. Cobrem roteamento sem retorno de voz, parada/liberação de trilhas, falhas de permissão, saída inválida e encerramento da guia. Não substituem um teste físico de áudio nem medem latência ou qualidade sonora.
+Tests run the engine with simulated devices/Web Audio. They cover routing without voice monitoring, track stopping/release, permission failures, invalid output and captured-tab closure. They do not replace a physical audio test or measure latency and sound quality.
 
-Checklist de aceitação no PC:
+Acceptance checklist:
 
-- [ ] Guia do YouTube Music + microfone chegam juntos à entrada de teste do Discord.
-- [ ] Áudio de uma segunda guia e da saída do Discord não entram na mistura.
-- [ ] Volumes, mute e ducking funcionam sem interromper a música.
-- [ ] Retorno chega ao fone sem a voz e com volume independente.
-- [ ] Fechar o painel mantém a captura.
-- [ ] Parar, fechar a guia e desconectar o microfone liberam a sessão.
-- [ ] Não há erro no service worker/documento offscreen em `edge://extensions`.
+- [ ] YouTube Music and microphone reach Discord's test input together.
+- [ ] Audio from a second tab and Discord output do not enter the mix.
+- [ ] Volume, mute and ducking work without interrupting the music.
+- [ ] Monitoring reaches the headphones without voice and with independent volume.
+- [ ] Closing the panel keeps capture running.
+- [ ] Stopping, closing the tab and disconnecting the microphone release the session.
+- [ ] No service-worker/offscreen-document errors appear in `edge://extensions`.
 
-Arquivos: `background.js` coordena a captura; `offscreen.js` mantém o grafo de áudio; `popup.*` implementa controles e configuração; `style.css` contém a apresentação.
+Files: `background.js` coordinates capture; `offscreen.js` keeps the audio graph; `popup.*` implements controls and setup; `style.css` contains the presentation.
 
-## Referências oficiais
+## Official references
 
-- [APIs suportadas pelo Microsoft Edge](https://learn.microsoft.com/microsoft-edge/extensions/developer-guide/api-support)
-- [tabCapture e preservação da reprodução local](https://developer.chrome.com/docs/extensions/reference/api/tabCapture)
-- [Documentos offscreen](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
+- [Microsoft Edge supported APIs](https://learn.microsoft.com/microsoft-edge/extensions/developer-guide/api-support)
+- [tabCapture and preserving local playback](https://developer.chrome.com/docs/extensions/reference/api/tabCapture)
+- [Offscreen documents](https://developer.chrome.com/docs/extensions/reference/api/offscreen)
 - [VB-CABLE](https://vb-audio.com/Cable/)
 
-
-Ícone personalizado aplicado na barra do navegador, na lista de extensões e no cabeçalho. Versão 0.2.1; áudio e permissões permanecem iguais.
+Custom icon applied to the browser toolbar, extensions list and header. Version 0.2.1; audio and permissions remain unchanged.

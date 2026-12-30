@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="275" height="51" viewBox="0 0 275 51" role="img" aria-label="Baixar extensão — v1.0.0 · Estável">
+<rect x=".5" y=".5" width="274" height="50" rx="9" fill="#236a50" stroke="#4fb987"/>
+<rect x="9" y="9" width="32" height="32" rx="7" fill="#fff" opacity=".14"/>
+<path d="M25 15v17m-6-6 6 6 6-6m-12 10h12" stroke="#c9ffdf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="51" y="22" fill="#fff" font-family="Segoe UI,system-ui,sans-serif" font-size="14.5" font-weight="700">Baixar extensão</text>
+<text x="51" y="37" fill="#b9f5d1" font-family="Segoe UI,system-ui,sans-serif" font-size="11.5" font-weight="500">v1.0.0 · Estável</text>
+</svg>

@@ -151,4 +151,4 @@ Files: `background.js` coordinates capture; `offscreen.js` keeps the audio graph
 
 ---
 
-A personal project by [Daniel Ricarte Almeida](https://github.com/danielricartealmeida), built to bring music and voice together in calls.
+A personal project by [Daniel Ricarte](https://github.com/danielricartealmeida), built to bring music and voice together in calls.

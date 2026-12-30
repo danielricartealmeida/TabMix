@@ -153,4 +153,4 @@ Checklist de validação física:
 
 ---
 
-Projeto pessoal de [Daniel Ricarte Almeida](https://github.com/danielricartealmeida), desenvolvido para integrar música e voz em chamadas.
+Projeto pessoal de [Daniel Ricarte](https://github.com/danielricartealmeida), desenvolvido para integrar música e voz em chamadas.

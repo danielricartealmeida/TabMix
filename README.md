@@ -7,7 +7,7 @@
 
 Stable version 1.0.0.
 
-TabMix is a Manifest V3 extension that captures **only the tab you choose**, mixes it with your microphone and plays the result through a virtual audio device. It requires no server, npm dependencies or additional TabMix application. It includes light, dark and automatic themes, with the preference saved locally. To update without losing settings, see [the update guide](ATUALIZAR.md).
+TabMix is a Manifest V3 extension that captures **only the tab you choose**, mixes it with your microphone and plays the result through a virtual audio device. It requires no server, npm dependencies or additional TabMix application. It includes light, dark and automatic themes, with the preference saved locally. To update without losing settings, see [the update guide](UPDATING.md).
 
 ## What's included
 

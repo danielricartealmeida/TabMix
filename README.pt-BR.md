@@ -7,7 +7,7 @@
 
 Versão 1.0.0 estável.
 
-Uma extensão Manifest V3 captura **somente a guia em que você clicar**, mistura seu microfone e reproduz o resultado em um dispositivo de áudio virtual. Sem servidor, dependências npm ou aplicativo adicional do TabMix. Deixei 3 temas, um claro, um escuro e o automático (com preferência salva). Para atualizar sem perder as configurações, veja em [ATUALIZAR.md](ATUALIZAR.md).
+Uma extensão Manifest V3 captura **somente a guia em que você clicar**, mistura seu microfone e reproduz o resultado em um dispositivo de áudio virtual. Sem servidor, dependências npm ou aplicativo adicional do TabMix. Deixei 3 temas, um claro, um escuro e o automático (com preferência salva). Para atualizar sem perder as configurações, veja em [UPDATING.md](UPDATING.md).
 
 ## O que vem nesta versão
 
